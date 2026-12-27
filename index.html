@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zameen Real Estate</title><meta name="description" content="Plot aur ghar listings, marla calculator"><style>
+:root{--bg:#f3f7ec;--ink:#1d2b12;--card:#ffffff;--line:#d3e2bd;--acc:#3f7a1e;--acc2:#8a5a2b;--chip:#e2efc9--r:20px}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Verdana,Geneva,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%}.wrap{width:min(1180px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--acc);color:var(--onacc,#fff);border:0;padding:.95rem 1.5rem;border-radius:999px;font-weight:800;cursor:pointer;font-size:1rem;min-height:52px;transition:.25s;box-shadow:0 12px 28px -10px var(--acc)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;box-shadow:none}
+.chip{display:inline-block;padding:.4rem .9rem;border-radius:999px;background:var(--chip);font-weight:700;font-size:.85rem}
+.marquee{overflow:hidden;background:var(--acc);color:var(--onacc,#fff);padding:.7rem 0;font-weight:800;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.floaty{animation:floaty 5s ease-in-out infinite}@keyframes blob{0%,100%{border-radius:60% 40% 55% 45%}50%{border-radius:40% 60% 45% 55%}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;transition:.3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{box-shadow:0 24px 45px -18px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+section{padding:4.5rem 0}h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.02em}h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin-bottom:.6rem}
+.sub{opacity:.82;max-width:640px}.price{font-size:1.35rem;font-weight:900;color:var(--acc2,var(--acc))}
+label{font-weight:700;display:block;margin:.8rem 0 .3rem}input,select,textarea{width:100%;padding:.9rem 1rem;border:2px solid var(--line);border-radius:14px;font:inherit;background:var(--card);color:var(--ink);min-height:52px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--acc);outline-offset:1px}
+input[type=range]{padding:0;accent-color:var(--acc)}
+.slip{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:1.5rem;position:sticky;top:90px}
+.slip .row{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed rgba(127,127,127,.5)}
+.bookgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:start}
+.fbtn{padding:.65rem 1.15rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;min-height:48px;transition:.2s}
+.fbtn.on,.fbtn:hover{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.navin{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0}.logo{font-weight:900;font-size:1.15rem}
+footer{padding:2.5rem 0;border-top:1px solid var(--line);opacity:.9}
+.sample{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+@media(max-width:760px){.bookgrid{grid-template-columns:1fr}.slip{position:static}section{padding:3rem 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.hero{padding:5rem 0;background:linear-gradient(180deg,#dff0c8,#f3f7ec);position:relative;overflow:hidden}.hills{position:absolute;bottom:-40px;left:-5%;right:-5%;height:150px;background:radial-gradient(60% 100% at 20% 100%,#7fb069 60%,transparent 61%),radial-gradient(60% 100% at 80% 100%,#588157 60%,transparent 61%)}</style></head><body id="top"><nav><div class="wrap navin"><a class="logo" href="#top">🌿 Zameen Real Estate</a><div style="display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:700"><a href="#listings">Listings</a><a href="#marla">Marla Calculator</a><a href="#book">Visit Book</a></div><a class="btn" style="padding:.6rem 1.1rem;min-height:48px" href="#book">Book Karein</a></div></nav><header class="hero"><div class="wrap" style="position:relative;z-index:2"><span class="chip floaty">🌱 Plot · Ghar · Commercial</span>
+<h1>Apni zameen,<br><span style="color:var(--acc)">apna ghar.</span></h1>
+<p class="sub">Listings dekhein, marla ka hisaab khud lagayein, phir visit book karein. Kagaz (registry/fard) ki tasdeeq hamesha khud bhi karein — hum raah dikhatay hain.</p>
+<p style="margin-top:1.3rem"><a class="btn" href="#listings">Listings dekhein</a></p>
+<div style="font-size:2.4rem;margin-top:1.4rem">🏡 🌳 🏠 🌲 🏬</div></div><div class="hills"></div></header><div class="marquee" aria-hidden="true"><div>5 Marla Plot &nbsp;✦&nbsp; 10 Marla Ghar &nbsp;✦&nbsp; 1 Kanal &nbsp;✦&nbsp; Commercial &nbsp;✦&nbsp; Visit Booking &nbsp;✦&nbsp; 5 Marla Plot &nbsp;✦&nbsp; 10 Marla Ghar &nbsp;✦&nbsp; 1 Kanal &nbsp;✦&nbsp; Commercial &nbsp;✦&nbsp; Visit Booking &nbsp;✦&nbsp; </div></div><section id="listings"><div class="wrap"><h2>Listings (Sample)</h2>
+<input id="q" placeholder="🔎 Talash karein — masalan: plot, ghar, Lahore…" style="margin:1rem 0" oninput="searchList(this.value)">
+<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem">
+<button class="fbtn on" onclick="markOn(this);filterCards('type','all')">Sab</button>
+<button class="fbtn" onclick="markOn(this);filterCards('type','plot')">Plot</button>
+<button class="fbtn" onclick="markOn(this);filterCards('type','ghar')">Ghar</button>
+<button class="fbtn" onclick="markOn(this);filterCards('type','commercial')">Commercial</button>
+<button class="fbtn" onclick="markOn(this);filterCards('area','lahore')">Lahore</button>
+<button class="fbtn" onclick="markOn(this);filterCards('area','islamabad')">Islamabad</button>
+<button class="fbtn" onclick="markOn(this);filterCards('area','karachi')">Karachi</button></div>
+<div class="grid" id="listGrid"><article class="card reveal" data-tilt data-type="plot" data-area="lahore"><div style="font-size:2.2rem">🌱</div>
+<h3>5 Marla Plot (Sample listing)</h3><p style="opacity:.82">Nayi society, road facing — registry intiqal check kar ke.</p>
+<p class="price" style="margin:.6rem 0">Rs 4,500,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(0)">Visit book karein</button></article><article class="card reveal" data-tilt data-type="ghar" data-area="lahore"><div style="font-size:2.2rem">🏡</div>
+<h3>10 Marla Ghar (Sample listing)</h3><p style="opacity:.82">Double storey, 4 kamre, car porch (Sample tafseel).</p>
+<p class="price" style="margin:.6rem 0">Rs 14,500,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(1)">Visit book karein</button></article><article class="card reveal" data-tilt data-type="plot" data-area="islamabad"><div style="font-size:2.2rem">🌳</div>
+<h3>1 Kanal Plot (Sample listing)</h3><p style="opacity:.82">Bara plot, park ke qareeb (Sample tafseel).</p>
+<p class="price" style="margin:.6rem 0">Rs 16,000,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(2)">Visit book karein</button></article><article class="card reveal" data-tilt data-type="ghar" data-area="karachi"><div style="font-size:2.2rem">🏠</div>
+<h3>3 Marla Ghar (Sample listing)</h3><p style="opacity:.82">Chhota khandan, asaan qist options par baat ho sakti hai.</p>
+<p class="price" style="margin:.6rem 0">Rs 6,800,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(3)">Visit book karein</button></article><article class="card reveal" data-tilt data-type="commercial" data-area="lahore"><div style="font-size:2.2rem">🏬</div>
+<h3>Dukaan / Commercial (Sample)</h3><p style="opacity:.82">Main bazaar ke qareeb commercial jagah (Sample).</p>
+<p class="price" style="margin:.6rem 0">Rs 22,000,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(4)">Visit book karein</button></article><article class="card reveal" data-tilt data-type="plot" data-area="islamabad"><div style="font-size:2.2rem">🤝</div>
+<h3>Zameen mashwara visit</h3><p style="opacity:.82">Jagah dekhna aur kagaz samajhna — pehle mashwara.</p>
+<p class="price" style="margin:.6rem 0">Rs 0 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(5)">Visit book karein</button></article></div>
+<p id="noRes" style="display:none">Kuch nahi mila — doosra lafz try karein.</p></div></section>
+<section id="marla" style="background:var(--card)"><div class="wrap"><h2>📐 Marla Calculator</h2>
+<p class="sub">1 marla = 272.25 sq ft (standard). Marla aur per-marla rate dalain.</p>
+<div class="bookgrid" style="margin-top:1.2rem"><div class="card">
+<label>Marla: <b id="mN">5</b></label><input type="range" id="marlaIn" min="1" max="80" value="5">
+<label>Per marla rate (Sample Rs)</label><input type="number" id="perMarla" value="900000" min="0"></div>
+<div class="card" style="text-align:center"><p id="marlaInfo"></p>
+<p class="price" id="marlaOut" style="font-size:2.2rem">Rs 0</p>
+<button class="btn" onclick="applyMarla()">Ye hisaab slip mein lagayein</button></div></div></div></section><section id="book"><div class="wrap"><span class="chip">WhatsApp par confirm</span><h2>Visit / Mashwara Booking</h2>
+<p class="sub">Form bharein — live slip sath sath banti jayegi. Submit par poori tafseel WhatsApp <b>0305 8545286</b> par chali jayegi. Payment: JazzCash / Easypaisa / Cash (jahan suit kare).</p>
+<div class="bookgrid" style="margin-top:1.6rem"><form id="bform" class="card">
+<label>Aapka naam</label><input id="fname" required placeholder="Masalan: Ahmed Khan" autocomplete="name">
+<label>Mobile number</label><input id="fphone" required inputmode="tel" placeholder="03xx xxxxxxx" autocomplete="tel">
+<label>Listing chunein</label><select id="fservice"></select>
+<label>Tareekh</label><input id="fdate" type="date">
+<label>Payment tareeqa</label><select id="fpay"><option>Cash</option><option>JazzCash</option><option>Easypaisa</option></select>
+<label>Note (optional)</label><textarea id="fnote" rows="3" placeholder="Koi khaas baat likhein"></textarea>
+<button class="btn" type="submit" style="margin-top:1.2rem;width:100%;justify-content:center">WhatsApp par bhejein →</button>
+<p class="sample" style="margin-top:.7rem">Qeematein Sample hain — asal qeemat dukaan/office se confirm hogi.</p></form>
+<aside class="slip" aria-live="polite"><h3 style="margin-bottom:.6rem">🧾 Live Slip</h3>
+<div class="row"><span>Business</span><b id="sBiz"></b></div>
+<div class="row"><span>Naam</span><b id="sName">—</b></div>
+<div class="row"><span>Chuna gaya</span><b id="sSvc">—</b></div>
+<div class="row"><span>Tafseel</span><b id="sDetail">—</b></div>
+<div class="row"><span>Tareekh</span><b id="sDate">—</b></div>
+<div class="row"><span>Payment</span><b id="sPay">Cash</b></div>
+<div class="row" style="font-size:1.2rem;border:0"><span>Andaza Total</span><b id="sTotal">Rs 0</b></div>
+<p style="opacity:.75;font-size:.85rem">Sample qeematein — final confirm WhatsApp par hoga.</p></aside></div></div></section><footer><div class="wrap"><b>Zameen Real Estate</b> — Plot, ghar aur commercial<br>WhatsApp: 0305 8545286 · Payment: JazzCash / Easypaisa / Cash<br><span class="sample">Sample website — qeematein aur tafseel asal business se confirm karein.</span></div></footer><script>
+/* ===== CLIENT SETTINGS / CONFIG — sirf yahan se badlein: business naam, WhatsApp, services/qeematein ===== */
+const CONFIG={
+ "business": "Zameen Real Estate",
+ "whatsapp": "923058545286",
+ "display": "0305 8545286",
+ "services": [
+  {
+   "name": "5 Marla Plot (Sample listing)",
+   "price": 4500000
+  },
+  {
+   "name": "10 Marla Ghar (Sample listing)",
+   "price": 14500000
+  },
+  {
+   "name": "1 Kanal Plot (Sample listing)",
+   "price": 16000000
+  },
+  {
+   "name": "3 Marla Ghar (Sample listing)",
+   "price": 6800000
+  },
+  {
+   "name": "Dukaan / Commercial (Sample)",
+   "price": 22000000
+  },
+  {
+   "name": "Zameen mashwara visit",
+   "price": 0
+  }
+ ]
+};
+
+const $=id=>document.getElementById(id), fmt=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
+let slipTotal=0, slipDetail="";
+function setSlip(total,detail){slipTotal=total||0; if(detail!==undefined)slipDetail=detail; refresh();}
+function refresh(){const s=CONFIG.services[$("fservice").selectedIndex]||{name:"—",price:0};
+ $("sBiz").textContent=CONFIG.business; $("sName").textContent=$("fname").value||"—";
+ $("sSvc").textContent=s.name; $("sDetail").textContent=slipDetail||"—";
+ $("sDate").textContent=$("fdate").value||"—"; $("sPay").textContent=$("fpay").value;
+ $("sTotal").textContent=fmt(slipTotal||s.price||0);}
+function pickService(i,detail,total){$("fservice").selectedIndex=i; if(detail!==undefined)slipDetail=detail; if(total!==undefined)slipTotal=total; refresh();
+ document.getElementById("book").scrollIntoView({behavior:"smooth"});}
+document.addEventListener("DOMContentLoaded",()=>{
+ $("fservice").innerHTML=CONFIG.services.map(s=>`<option>${s.name} — ${fmt(s.price)} (Sample)</option>`).join("");
+ ["fname","fphone","fservice","fdate","fpay","fnote"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="fservice"){slipTotal=0;slipDetail="";}refresh();}));
+ refresh(); if(window.onReady)onReady();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.querySelectorAll("[data-tilt]").forEach(el=>{
+   el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`;});
+   el.addEventListener("pointerleave",()=>el.style.transform="");});
+  addEventListener("scroll",()=>{document.querySelectorAll("[data-par]").forEach(el=>{el.style.transform=`translateY(${scrollY*parseFloat(el.dataset.par)}px)`;});},{passive:true});
+ }
+ $("bform").addEventListener("submit",e=>{e.preventDefault();const s=CONFIG.services[$("fservice").selectedIndex];
+  const lines=[`Assalam o Alaikum! ${CONFIG.business} — nayi booking/order`,`Naam: ${$("fname").value}`,`Mobile: ${$("fphone").value}`,
+   `Chuna gaya: ${s.name}`, slipDetail?`Tafseel: ${slipDetail}`:"", `Tareekh: ${$("fdate").value||"-"}`,
+   `Payment: ${$("fpay").value}`, `Andaza total (Sample): ${fmt(slipTotal||s.price)}`, $("fnote").value?`Note: ${$("fnote").value}`:""].filter(Boolean);
+  open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`,"_blank");});
+});
+function filterCards(attr,val){document.querySelectorAll(`[data-${attr}]`).forEach(c=>{c.style.display=(val==="all"||c.dataset[attr].split(" ").includes(val))?"":"none";});}
+function markOn(btn){btn.parentElement.querySelectorAll(".fbtn").forEach(b=>b.classList.remove("on"));btn.classList.add("on");}
+
+
+function searchList(q){q=q.toLowerCase();let any=false;
+ document.querySelectorAll("#listGrid .card").forEach(c=>{const hit=c.textContent.toLowerCase().includes(q);
+  c.style.display=hit?"":"none"; if(hit)any=true;});
+ $("noRes").style.display=any?"none":"";}
+function calcMarla(){const m=+$("marlaIn").value,r=+$("perMarla").value||0;
+ $("mN").textContent=m;
+ $("marlaInfo").innerHTML=`${m} marla = <b>${(m*272.25).toLocaleString()} sq ft</b>`+(m>=20?` = <b>${(m/20).toFixed(2)} kanal</b>`:"");
+ $("marlaOut").textContent=fmt(m*r);
+ return{total:m*r,detail:`Marla hisaab: ${m} marla × ${fmt(r)}` };}
+function applyMarla(){const r=calcMarla();setSlip(r.total,r.detail);document.getElementById("book").scrollIntoView({behavior:"smooth"});}
+function onReady(){["marlaIn","perMarla"].forEach(id=>$(id).addEventListener("input",calcMarla));calcMarla();}
+
+</script></body></html>
